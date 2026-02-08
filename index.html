@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="مسار النجاح - لوحة الإنتاجية الشاملة لتعلم الذكاء الاصطناعي وإدارة المهام">
+    <meta name="keywords" content="إنتاجية, تعلم, ذكاء اصطناعي, مهام, عادات, بومودورو">
+    <meta name="author" content="مسار النجاح">
+
+    <!-- PWA Support -->
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="مسار النجاح">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%236366f1' rx='20' width='100' height='100'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='white'>⚡</text></svg>">
+
+    <title>مسار النجاح | لوحة الإنتاجية</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-theme="light">
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container glass-card">
+            <div class="login-logo">
+                <div class="logo-icon" style="width: 80px; height: 80px; font-size: 2rem;">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        style="width: 40px; height: 40px;">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                </div>
+            </div>
+            <h1 class="login-title">مسار النجاح</h1>
+            <p class="login-subtitle">لوحة الإنتاجية الشاملة لتعلم الذكاء الاصطناعي</p>
+
+            <button class="google-login-btn" onclick="signInWithGoogle()">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <path fill="#4285F4"
+                        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                    <path fill="#34A853"
+                        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                    <path fill="#FBBC05"
+                        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+                    <path fill="#EA4335"
+                        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+                </svg>
+                <span>تسجيل الدخول بـ Google</span>
+            </button>
+
+            <button class="skip-login-btn" onclick="skipLogin()">
+                متابعة بدون تسجيل
+            </button>
+
+            <p class="login-note">سجّل الدخول لمزامنة بياناتك عبر الأجهزة</p>
+        </div>
+    </div>
+
+    <!-- App Content -->
+    <div id="appContent" class="hidden">
+        <!-- Animated Background -->
+        <div class="animated-bg">
+            <div class="wave wave1"></div>
+            <div class="wave wave2"></div>
+            <div class="wave wave3"></div>
+            <div id="particles" class="particles"></div>
+        </div>
+
+        <div class="app-container">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                        </div>
+                        <span class="logo-text">مسار النجاح</span>
+                    </div>
+                    <button class="sidebar-toggle" id="sidebarToggle" aria-label="طي القائمة الجانبية">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" data-section="dashboard">
+                        <span class="nav-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="9"></rect>
+                                <rect x="14" y="3" width="7" height="5"></rect>
+                                <rect x="14" y="12" width="7" height="9"></rect>
+                                <rect x="3" y="16" width="7" height="5"></rect>
+                            </svg>
+                        </span>
+                        <span>لوحة التحكم</span>
+                    </a>
+
+                    <a href="#" class="nav-item" data-section="learning">
+                        <span class="nav-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                            </svg>
+                        </span>
+                        <span>مسار التعلم</span>
+                    </a>
+
+                    <a href="#" class="nav-item" data-section="tasks">
+                        <span class="nav-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 11l3 3L22 4"></path>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                            </svg>
+                        </span>
+                        <span>المهام</span>
+                    </a>
+
+                    <a href="#" class="nav-item" data-section="habits">
+                        <span class="nav-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                        </span>
+                        <span>العادات</span>
+                    </a>
+
+                    <a href="#" class="nav-item" data-section="pomodoro">
+                        <span class="nav-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </span>
+                        <span>بومودورو</span>
+                    </a>
+
+                    <a href="#" class="nav-item" data-section="goals">
+                        <span class="nav-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="12" r="6"></circle>
+                                <circle cx="12" cy="12" r="2"></circle>
+                            </svg>
+                        </span>
+                        <span>الأهداف</span>
+                    </a>
+
+                    <a href="#" class="nav-item" data-section="assistant">
+                        <span class="nav-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            </svg>
+                        </span>
+                        <span>المساعد الذكي</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="theme-toggle">
+                        <button class="theme-btn" id="themeToggle" aria-label="تبديل الوضع الداكن/الفاتح">
+                            <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="5"></circle>
+                                <line x1="12" y1="1" x2="12" y2="3"></line>
+                                <line x1="12" y1="21" x2="12" y2="23"></line>
+                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                                <line x1="1" y1="12" x2="3" y2="12"></line>
+                                <line x1="21" y1="12" x2="23" y2="12"></line>
+                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                            </svg>
+                            <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar">👤</div>
+                        <div class="user-details">
+                            <span class="user-name">مستخدم</span>
+                            <span class="user-level">المستوى 1</span>
+                        </div>
+                    </div>
+                    <button class="logout-btn" onclick="signOut()" title="تسجيل الخروج" aria-label="تسجيل الخروج">
+                        🚪
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="content-section active">
+                    <div class="section-header">
+                        <h1>🚀 لوحة التحكم</h1>
+                        <p class="section-subtitle">مرحباً بك! إليك ملخص تقدمك اليوم</p>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card gradient-1">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="tasksCompleted">0</span>
+                                <span class="stat-label">مهام مكتملة</span>
+                            </div>
+                        </div>
+                        <div class="stat-card gradient-2">
+                            <div class="stat-icon">🔥</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="currentStreak">0</span>
+                                <span class="stat-label">أيام متتالية</span>
+                            </div>
+                        </div>
+                        <div class="stat-card gradient-3">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="focusTime">0m</span>
+                                <span class="stat-label">وقت التركيز</span>
+                            </div>
+                        </div>
+                        <div class="stat-card gradient-4">
+                            <div class="stat-icon">📚</div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="learningProgress">0%</span>
+                                <span class="stat-label">تقدم التعلم</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h2>⚡ إجراءات سريعة</h2>
+                        <div class="actions-grid">
+                            <button class="action-btn" onclick="openAddTaskModal()">
+                                <span class="action-icon">➕</span>
+                                <span>مهمة جديدة</span>
+                            </button>
+                            <button class="action-btn" onclick="showSection('pomodoro')">
+                                <span class="action-icon">🍅</span>
+                                <span>ابدأ بومودورو</span>
+                            </button>
+                            <button class="action-btn" onclick="showSection('learning')">
+                                <span class="action-icon">📖</span>
+                                <span>تابع التعلم</span>
+                            </button>
+                            <button class="action-btn" onclick="showSection('assistant')">
+                                <span class="action-icon">🤖</span>
+                                <span>اسأل المساعد</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Today Overview -->
+                    <div class="today-overview">
+                        <div class="overview-card">
+                            <h3>📋 مهام اليوم</h3>
+                            <div id="todayTasks">
+                                <p class="empty-state">لا توجد مهام لليوم</p>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <h3>🏃 عادات اليوم</h3>
+                            <div id="todayHabits">
+                                <p class="empty-state">لا توجد عادات مسجلة</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weekly Chart -->
+                    <div class="glass-card chart-container">
+                        <h3>📊 نشاطك الأسبوعي</h3>
+                        <div style="height: 250px;">
+                            <canvas id="weeklyChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Learning Section -->
+                <section id="learning-section" class="content-section">
+                    <div class="section-header">
+                        <h1>📚 مسار تعلم الذكاء الاصطناعي</h1>
+                        <p class="section-subtitle">رحلتك لإتقان AI من الصفر إلى الاحتراف</p>
+                    </div>
+
+                    <!-- Learning Overview -->
+                    <div class="glass-card learning-overview">
+                        <div class="main-progress">
+                            <div class="progress-ring">
+                                <svg viewBox="0 0 120 120">
+                                    <defs>
+                                        <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#6366f1" />
+                                            <stop offset="100%" stop-color="#8b5cf6" />
+                                        </linearGradient>
+                                    </defs>
+                                    <circle class="progress-ring-bg" cx="60" cy="60" r="54" />
+                                    <circle class="progress-ring-fill" id="mainProgressRing" cx="60" cy="60" r="54"
+                                        stroke-dasharray="339.29" stroke-dashoffset="339.29" />
+                                </svg>
+                                <div class="progress-text">
+                                    <span class="progress-value" id="mainProgressValue">0%</span>
+                                    <span class="progress-label">مكتمل</span>
+                                </div>
+                            </div>
+                            <div class="progress-stats">
+                                <div class="stat">
+                                    <span class="stat-num" id="completedLessons">0</span>
+                                    <span class="stat-text">درس مكتمل</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-num" id="totalHours">0</span>
+                                    <span class="stat-text">ساعة تعلم</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-num" id="currentLevel">مبتدئ</span>
+                                    <span class="stat-text">مستواك</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Learning Phases -->
+                    <div class="learning-path">
+                        <h2>🎯 مراحل التعلم</h2>
+
+                        <!-- Phase 1 -->
+                        <div class="learning-phase">
+                            <div class="phase-header">
+                                <div class="phase-icon">🐍</div>
+                                <div class="phase-info">
+                                    <h3>المرحلة الأولى: الأساسيات</h3>
+                                    <p>Python + الرياضيات + معالجة البيانات</p>
+                                </div>
+                                <div class="phase-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="phase1Progress" style="width: 0%"></div>
+                                    </div>
+                                    <span id="phase1Percent">0%</span>
+                                </div>
+                            </div>
+                            <div class="phase-content">
+                                <div class="lesson-list" id="phase1Lessons"></div>
+                            </div>
+                        </div>
+
+                        <!-- Phase 2 -->
+                        <div class="learning-phase">
+                            <div class="phase-header">
+                                <div class="phase-icon" style="background: var(--gradient-2);">🤖</div>
+                                <div class="phase-info">
+                                    <h3>المرحلة الثانية: Machine Learning</h3>
+                                    <p>خوارزميات التعلم الآلي + Scikit-learn</p>
+                                </div>
+                                <div class="phase-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="phase2Progress" style="width: 0%"></div>
+                                    </div>
+                                    <span id="phase2Percent">0%</span>
+                                </div>
+                            </div>
+                            <div class="phase-content">
+                                <div class="lesson-list" id="phase2Lessons"></div>
+                            </div>
+                        </div>
+
+                        <!-- Phase 3 -->
+                        <div class="learning-phase">
+                            <div class="phase-header">
+                                <div class="phase-icon" style="background: var(--gradient-3);">🧠</div>
+                                <div class="phase-info">
+                                    <h3>المرحلة الثالثة: Deep Learning</h3>
+                                    <p>الشبكات العصبية + TensorFlow</p>
+                                </div>
+                                <div class="phase-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="phase3Progress" style="width: 0%"></div>
+                                    </div>
+                                    <span id="phase3Percent">0%</span>
+                                </div>
+                            </div>
+                            <div class="phase-content">
+                                <div class="lesson-list" id="phase3Lessons"></div>
+                            </div>
+                        </div>
+
+                        <!-- Phase 4 -->
+                        <div class="learning-phase">
+                            <div class="phase-header">
+                                <div class="phase-icon" style="background: var(--gradient-4);">🎓</div>
+                                <div class="phase-info">
+                                    <h3>المرحلة الرابعة: التخصص</h3>
+                                    <p>NLP + GPT + مشاريع متقدمة</p>
+                                </div>
+                                <div class="phase-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="phase4Progress" style="width: 0%"></div>
+                                    </div>
+                                    <span id="phase4Percent">0%</span>
+                                </div>
+                            </div>
+                            <div class="phase-content">
+                                <div class="lesson-list" id="phase4Lessons"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tasks Section -->
+                <section id="tasks-section" class="content-section">
+                    <div class="section-header">
+                        <h1>✅ إدارة المهام</h1>
+                        <p class="section-subtitle">نظم مهامك وحقق أهدافك يوماً بيوم</p>
+                    </div>
+
+                    <div class="tasks-toolbar">
+                        <button class="primary-btn" onclick="openAddTaskModal()">
+                            <span>➕</span>
+                            <span>مهمة جديدة</span>
+                        </button>
+                        <div class="task-filters">
+                            <button class="filter-btn active" data-filter="all">الكل</button>
+                            <button class="filter-btn" data-filter="pending">قيد التنفيذ</button>
+                            <button class="filter-btn" data-filter="completed">مكتملة</button>
+                        </div>
+                    </div>
+
+                    <div class="glass-card tasks-container">
+                        <div class="tasks-list" id="tasksList">
+                            <p class="empty-state">لا توجد مهام. أضف مهمتك الأولى!</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Habits Section -->
+                <section id="habits-section" class="content-section">
+                    <div class="section-header">
+                        <h1>🏃 تتبع العادات</h1>
+                        <p class="section-subtitle">ابنِ عادات صحية واستمر عليها كل يوم</p>
+                    </div>
+
+                    <div class="habits-toolbar">
+                        <button class="primary-btn" onclick="openAddHabitModal()">
+                            <span>➕</span>
+                            <span>عادة جديدة</span>
+                        </button>
+                    </div>
+
+                    <!-- Streak Display -->
+                    <div class="glass-card streak-display">
+                        <div class="streak-fire">🔥</div>
+                        <div class="streak-info">
+                            <span class="streak-number" id="habitStreak">0</span>
+                            <span class="streak-text">أيام متتالية</span>
+                        </div>
+                        <div class="streak-message" id="streakMessage">ابدأ سلسلتك اليوم!</div>
+                    </div>
+
+                    <!-- Habits Grid -->
+                    <div class="habits-grid" id="habitsGrid">
+                        <p class="empty-state">لا توجد عادات. أضف عادتك الأولى!</p>
+                    </div>
+
+                    <!-- Habit Calendar -->
+                    <div class="glass-card habit-calendar">
+                        <h3>📅 سجل الإنجازات</h3>
+                        <div class="calendar-grid" id="habitCalendar"></div>
+                    </div>
+                </section>
+
+                <!-- Pomodoro Section -->
+                <section id="pomodoro-section" class="content-section">
+                    <div class="section-header">
+                        <h1>🍅 مؤقت بومودورو</h1>
+                        <p class="section-subtitle">ركز على مهمتك بفترات زمنية محددة</p>
+                    </div>
+
+                    <div class="pomodoro-container">
+                        <div class="glass-card pomodoro-timer">
+                            <div class="timer-ring">
+                                <svg viewBox="0 0 200 200">
+                                    <defs>
+                                        <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#6366f1" />
+                                            <stop offset="100%" stop-color="#8b5cf6" />
+                                        </linearGradient>
+                                    </defs>
+                                    <circle class="timer-ring-bg" cx="100" cy="100" r="90" />
+                                    <circle class="timer-ring-fill" id="timerRing" cx="100" cy="100" r="90" />
+                                </svg>
+                                <div class="timer-display">
+                                    <span id="timerMinutes">25</span>
+                                    <span class="timer-separator">:</span>
+                                    <span id="timerSeconds">00</span>
+                                </div>
+                            </div>
+
+                            <div class="timer-label" id="timerLabel">جلسة تركيز</div>
+
+                            <div class="timer-controls">
+                                <button class="timer-btn" onclick="toggleTimer()">
+                                    <span id="startPauseIcon">▶️</span>
+                                </button>
+                                <button class="timer-btn" onclick="resetTimer()" style="background: var(--gradient-2);">
+                                    <span>🔄</span>
+                                </button>
+                                <button class="timer-btn" onclick="skipTimer()" style="background: var(--gradient-3);">
+                                    <span>⏭️</span>
+                                </button>
+                            </div>
+
+                            <div class="session-types">
+                                <button class="session-btn active" data-type="focus" onclick="setTimerType('focus')">
+                                    🎯 تركيز (25 د)
+                                </button>
+                                <button class="session-btn" data-type="short" onclick="setTimerType('short')">
+                                    ☕ راحة قصيرة (5 د)
+                                </button>
+                                <button class="session-btn" data-type="long" onclick="setTimerType('long')">
+                                    🌴 راحة طويلة (15 د)
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="glass-card pomodoro-stats">
+                            <h3>📊 إحصائيات اليوم</h3>
+                            <div class="pomodoro-stats-grid">
+                                <div class="pomo-stat">
+                                    <span class="pomo-stat-value" id="todayPomodoros">0</span>
+                                    <span class="pomo-stat-label">جلسات مكتملة</span>
+                                </div>
+                                <div class="pomo-stat">
+                                    <span class="pomo-stat-value" id="todayFocusTime">0</span>
+                                    <span class="pomo-stat-label">دقائق تركيز</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timer Sound -->
+                    <audio id="timerSound" preload="auto">
+                        <source
+                            src="data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4Ljc2LjEwMAAAAAAAAAAAAAAA//tQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAABhgC7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7u7//////////////////////////////////////////////////////////////////8AAAAATGF2YzU4LjEzAAAAAAAAAAAAAAAAJAAAAAAAAAAAAYYoRwmHAAAAAAD/+9DEAAAGAAGn9AAACIYAMM8YQAgQAMCA5jJMJAIAADLuc5znPJznOc5znOc5znOc5znP/znOc5znOc5znOc5znOc5z//znOc5znOf/znIQh"
+                            type="audio/mp3" />
+                    </audio>
+                </section>
+
+                <!-- Goals Section -->
+                <section id="goals-section" class="content-section">
+                    <div class="section-header">
+                        <h1>🎯 الأهداف والإنجازات</h1>
+                        <p class="section-subtitle">حدد أهدافك واجمع النقاط والإنجازات</p>
+                    </div>
+
+                    <div class="goals-toolbar">
+                        <button class="primary-btn" onclick="openAddGoalModal()">
+                            <span>➕</span>
+                            <span>هدف جديد</span>
+                        </button>
+                    </div>
+
+                    <!-- Points Display -->
+                    <div class="glass-card points-display">
+                        <div class="points-icon">⭐</div>
+                        <div class="points-info">
+                            <span class="points-value" id="totalPoints">0</span>
+                            <span class="points-label">نقطة</span>
+                        </div>
+                        <div class="level-badge" id="levelBadge">المستوى 1</div>
+                    </div>
+
+                    <!-- Achievements -->
+                    <div class="glass-card achievements-section">
+                        <h3>🏆 الإنجازات</h3>
+                        <div class="achievements-grid" id="achievementsGrid"></div>
+                    </div>
+
+                    <!-- Goals List -->
+                    <div class="glass-card goals-list">
+                        <h3>📋 أهدافي</h3>
+                        <div class="goals-container" id="goalsContainer">
+                            <p class="empty-state">لا توجد أهداف. حدد هدفك الأول!</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- AI Assistant Section -->
+                <section id="assistant-section" class="content-section">
+                    <div class="section-header">
+                        <h1>🤖 المساعد الذكي</h1>
+                        <p class="section-subtitle">اسأل مسار أي سؤال عن الذكاء الاصطناعي والإنتاجية</p>
+                    </div>
+
+                    <div class="glass-card chat-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="chat-message assistant">
+                                <div class="message-avatar">🤖</div>
+                                <div class="message-content">
+                                    <p>مرحباً! أنا <strong>مسار</strong>، مساعدك الذكي 🌟</p>
+                                    <p>يمكنني مساعدتك في:</p>
+                                    <ul>
+                                        <li>الإجابة على أسئلتك عن الذكاء الاصطناعي</li>
+                                        <li>شرح مفاهيم Machine Learning و Deep Learning</li>
+                                        <li>نصائح للإنتاجية وإدارة الوقت</li>
+                                        <li>حل المشكلات البرمجية</li>
+                                    </ul>
+                                    <p>كيف يمكنني مساعدتك اليوم؟ 💬</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="chat-input-container">
+                            <div class="api-status" id="apiStatus">
+                                <span class="status-dot"></span>
+                                <span>غير متصل - أدخل API Key</span>
+                            </div>
+                            <div class="chat-input-wrapper">
+                                <textarea id="chatInput" placeholder="اكتب رسالتك هنا..." rows="1"></textarea>
+                                <button class="send-btn" onclick="sendMessage()">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                    </svg>
+                                </button>
+                            </div>
+                            <button class="api-btn" onclick="openApiModal()">⚙️ إعداد API Key</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Modals -->
+        <!-- Add Task Modal -->
+        <div class="modal" id="addTaskModal">
+            <div class="modal-content glass-card">
+                <div class="modal-header">
+                    <h2>➕ إضافة مهمة جديدة</h2>
+                    <button class="modal-close" onclick="closeModal('addTaskModal')">×</button>
+                </div>
+                <form onsubmit="addTask(event)">
+                    <div class="form-group">
+                        <label for="taskTitle">عنوان المهمة</label>
+                        <input type="text" id="taskTitle" required placeholder="مثلاً: دراسة Python لمدة ساعة">
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDescription">الوصف (اختياري)</label>
+                        <textarea id="taskDescription" rows="2" placeholder="تفاصيل إضافية..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="taskPriority">الأولوية</label>
+                            <select id="taskPriority">
+                                <option value="low">🟢 منخفضة</option>
+                                <option value="medium" selected>🟡 متوسطة</option>
+                                <option value="high">🔴 عالية</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="taskDueDate">تاريخ الاستحقاق</label>
+                            <input type="date" id="taskDueDate">
+                        </div>
+                    </div>
+                    <button type="submit" class="primary-btn full-width">✅ إضافة المهمة</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add Habit Modal -->
+        <div class="modal" id="addHabitModal">
+            <div class="modal-content glass-card">
+                <div class="modal-header">
+                    <h2>➕ إضافة عادة جديدة</h2>
+                    <button class="modal-close" onclick="closeModal('addHabitModal')">×</button>
+                </div>
+                <form onsubmit="addHabit(event)">
+                    <div class="form-group">
+                        <label for="habitName">اسم العادة</label>
+                        <input type="text" id="habitName" required placeholder="مثلاً: قراءة 30 دقيقة">
+                    </div>
+                    <div class="form-group">
+                        <label>اختر أيقونة</label>
+                        <div class="icon-picker">
+                            <button type="button" class="icon-option selected" data-icon="📚">📚</button>
+                            <button type="button" class="icon-option" data-icon="💪">💪</button>
+                            <button type="button" class="icon-option" data-icon="🏃">🏃</button>
+                            <button type="button" class="icon-option" data-icon="🧘">🧘</button>
+                            <button type="button" class="icon-option" data-icon="💧">💧</button>
+                            <button type="button" class="icon-option" data-icon="🍎">🍎</button>
+                            <button type="button" class="icon-option" data-icon="💻">💻</button>
+                            <button type="button" class="icon-option" data-icon="✍️">✍️</button>
+                            <button type="button" class="icon-option" data-icon="🎯">🎯</button>
+                            <button type="button" class="icon-option" data-icon="🌅">🌅</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="habitFrequency">التكرار</label>
+                        <select id="habitFrequency">
+                            <option value="daily">يومياً</option>
+                            <option value="weekday">أيام الأسبوع</option>
+                            <option value="weekend">عطلة نهاية الأسبوع</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="primary-btn full-width">✅ إضافة العادة</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add Goal Modal -->
+        <div class="modal" id="addGoalModal">
+            <div class="modal-content glass-card">
+                <div class="modal-header">
+                    <h2>🎯 إضافة هدف جديد</h2>
+                    <button class="modal-close" onclick="closeModal('addGoalModal')">×</button>
+                </div>
+                <form onsubmit="addGoal(event)">
+                    <div class="form-group">
+                        <label for="goalTitle">عنوان الهدف</label>
+                        <input type="text" id="goalTitle" required placeholder="مثلاً: إكمال دورة Python">
+                    </div>
+                    <div class="form-group">
+                        <label for="goalDescription">الوصف</label>
+                        <textarea id="goalDescription" rows="2" placeholder="تفاصيل الهدف..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="goalDeadline">الموعد النهائي</label>
+                            <input type="date" id="goalDeadline">
+                        </div>
+                        <div class="form-group">
+                            <label for="goalPoints">النقاط</label>
+                            <input type="number" id="goalPoints" value="100" min="10" max="1000">
+                        </div>
+                    </div>
+                    <button type="submit" class="primary-btn full-width">🎯 إضافة الهدف</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- API Key Modal -->
+        <div class="modal" id="apiModal">
+            <div class="modal-content glass-card">
+                <div class="modal-header">
+                    <h2>🔑 إعداد DeepSeek API</h2>
+                    <button class="modal-close" onclick="closeModal('apiModal')">×</button>
+                </div>
+                <form onsubmit="saveApiKey(event)">
+                    <p class="form-hint">للحصول على API Key، قم بزيارة <a href="https://platform.deepseek.com"
+                            target="_blank">platform.deepseek.com</a></p>
+                    <div class="form-group">
+                        <label for="apiKeyInput">API Key</label>
+                        <input type="password" id="apiKeyInput" required placeholder="sk-...">
+                    </div>
+                    <button type="submit" class="primary-btn full-width">💾 حفظ</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Scripts -->
+        <script src="js/storage.js"></script>
+        <script src="js/firebase-config.js"></script>
+        <script src="js/auth.js"></script>
+        <script src="js/tasks.js"></script>
+        <script src="js/habits.js"></script>
+        <script src="js/pomodoro.js"></script>
+        <script src="js/learning.js"></script>
+        <script src="js/goals.js"></script>
+        <script src="js/assistant.js"></script>
+        <script src="js/app.js"></script>
+
+        <!-- Service Worker Registration -->
+        <script>
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('./sw.js')
+                        .then((registration) => {
+                            console.log('✅ Service Worker registered:', registration.scope);
+                        })
+                        .catch((error) => {
+                            console.log('❌ Service Worker registration failed:', error);
+                        });
+                });
+            }
+        </script>
+    </div> <!-- End of appContent -->
+</body>
+
+</html>
